@@ -1,0 +1,20 @@
+-- ── LIVE DEMO ──
+-- Run with:  python main.py examples/live_demo.cad --watch
+-- Then edit and save this file while music is playing!
+
+tempo.set(140);
+
+loop "kick" {
+    trigger(Note.C1, duration: 0.1);
+    wait(0.10);
+}
+
+loop "hihat" {
+    trigger(Note.As4, duration: 0.04);
+    wait(0.10);
+}
+
+loop "melody" {
+    scale.apply(Key.C, Mode.Major);
+    playSequence([1, 2, 5, 7], velocity: 80, duration: 0.25);
+}
