@@ -1,0 +1,43 @@
+-- "Neon Alley" — layered drums, bass, and a minor pentatonic hook
+-- Tip: try Live mode in the UI and change Key / indices / tempo while it plays.
+
+tempo.set(112);
+
+loop "kick" {
+    trigger(Note.C1, duration: 0.09);
+    wait(1.0);
+}
+
+loop "snare" {
+    wait(1.0);
+    trigger(Note.D2, duration: 0.07);
+    wait(1.0);
+}
+
+loop "hihat" {
+    trigger(Note.As4, duration: 0.028);
+    wait(0.25);
+    trigger(Note.As4, duration: 0.022);
+    wait(0.25);
+    trigger(Note.As4, duration: 0.028);
+    wait(0.25);
+    trigger(Note.As4, duration: 0.022);
+    wait(0.25);
+}
+
+loop "bass" {
+    trigger(Note.E2, duration: 0.18);
+    wait(0.5);
+    trigger(Note.G2, duration: 0.18);
+    wait(0.5);
+    trigger(Note.A2, duration: 0.18);
+    wait(0.5);
+    trigger(Note.D2, duration: 0.18);
+    wait(0.5);
+}
+
+loop "hook" {
+    scale.apply(Key.E, Mode.Minor);
+    playSequence([0, 4, 7, 4, 0, 2, 4, 7], velocity: 86, duration: 0.125);
+    wait(2.0);
+}

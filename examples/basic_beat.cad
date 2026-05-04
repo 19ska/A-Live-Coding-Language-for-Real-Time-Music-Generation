@@ -1,0 +1,12 @@
+-- Basic drum loop at 120 BPM
+tempo.set(120);
+
+loop "kick" {
+    trigger(Note.C1, duration: 0.1);
+    wait(1.0);
+}
+
+loop "hihat" {
+    trigger(Note.As4, duration: 0.05);
+    wait(0.5);
+}
